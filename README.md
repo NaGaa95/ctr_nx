@@ -26,6 +26,11 @@ Create `/switch/ctr_nx/` on your SD card, copy `ctr_nx.nro` there, then extract 
 
 On first boot, the port validates the game data, locates `libctro.so`, preserves the MP4 movies, and removes Android files that are not needed on Nintendo Switch.
 
+**Nintendo Switch 2:** use `ctr_nx2.nro` instead of `ctr_nx.nro`, in the same folder with the
+same files, and start it from kaiHEN's Homebrew Menu (hold R while launching a game).
+It runs at 1080p in handheld mode and at the TV's resolution, up to 2160p, when docked.
+A Joy-Con used as a mouse on a surface moves the cursor, and its L/ZL or R/ZR taps.
+
 ### Notes
 
 The first launch creates `/switch/ctr_nx/config.txt`. To change the display,
@@ -64,6 +69,10 @@ From an MSYS2 environment with devkitPro mounted at `/opt/devkitpro`:
 ```
 
 The resulting release build is `ctr_nx.nro`.
+
+For the Switch 2 (`ctr_nx2.nro`), build with `./build.sh clean SWITCH2=1 -j4`. It needs the ounce-devkit's libounce
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+`portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ### Credits
 
